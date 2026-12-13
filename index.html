@@ -175,6 +175,7 @@ body.still #s11v{transition:none}
       film.classList.remove('big');
     }
   }
+  film.addEventListener('ended',()=>{ if(active()){started=true; shrink();} });
   document.addEventListener('fullscreenchange',release);
   document.addEventListener('webkitfullscreenchange',release);
   film.addEventListener('click',e=>{
@@ -244,6 +245,7 @@ body.still #s13v{transition:none}
   function release(){
     if(owned&&!fullscreen()){owned=false;film.classList.remove('big')}
   }
+  film.addEventListener('ended',()=>{ if(active()){started=true; restore();} });
   document.addEventListener('fullscreenchange',release);
   document.addEventListener('webkitfullscreenchange',release);
   function expand(){
